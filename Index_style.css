@@ -1,0 +1,152 @@
+/* Paleta de Cores */
+:root {
+    --color-primary: #008080; /* Azul-Petróleo/Ciano Escuro */
+    --color-secondary: #ccff66; /* Verde Limão Suave - Ação/Destaque */
+    --color-background: #f4f4f9; /* Branco Suave/Gelo */
+    --color-text: #1f2937; /* Preto Suave */
+    --color-text-light: #4b5563; /* Cinza Escuro */
+    --color-input-bg: #ffffff; /* Fundo do Input */
+    --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* Reset Básico e Configuração da Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Estilização do Container Principal */
+.card-container {
+    background-color: var(--color-input-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px var(--color-shadow);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--color-text);
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+/* Estilização dos Grupos de Formulário */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    color: var(--color-text-light);
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Estilização dos Inputs */
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+}
+
+/* Estilos Comuns para Links e Botões */
+.btn-primary, .btn-link {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: all 0.3s;
+    margin-bottom: 15px;
+    text-decoration: none; /* Importante para links! */
+    display: flex; /* Para centralizar conteúdo e ícones */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Botão Salva Cartão (Principal - SUBMIT) */
+.btn-primary {
+    background-color: var(--color-secondary); /* Cor de destaque: Verde Limão */
+    color: var(--color-text); /* Texto Escuro */
+    border: none;
+    box-shadow: 0 4px 10px rgba(204, 255, 102, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #bbef44; /* Um tom um pouco mais escuro */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(204, 255, 102, 0.5);
+}
+
+
+/* Link de Áudio (Estilo de botão terciário, mais escuro) */
+.btn-audio-link {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: var(--color-primary); /* Fundo da cor primária */
+    color: var(--color-input-bg); /* Texto Branco */
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+.btn-audio-link:hover {
+    background-color: #006666; /* Um tom mais escuro */
+    transform: none; /* Mantém a altura para não confundir com o botão principal */
+}
+
+.icon-mic {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    fill: currentColor; /* Usa a cor do texto do link */
+}
+
+/* Link Cartões (Secundário) */
+.btn-secondary-link {
+    background-color: #e5e7eb; /* Cinza Claro */
+    color: var(--color-text-light); /* Cinza Escuro */
+}
+
+.btn-secondary-link:hover {
+    background-color: #d1d5db; /* Um tom mais escuro */
+    transform: none;
+}
+
+/* Estilização do ID do Cartão */
+.card-id {
+    color: var(--color-text-light);
+    font-size: 0.85em;
+    margin: 30px 0 20px;
+    font-style: italic;
+}

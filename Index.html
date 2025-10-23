@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Cartão - Design Moderno com Links</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Index_style.css">
+</head>
+<body>
+    <div class="card-container">
+        <h1>Criar cartão</h1>
+        <form id="cardForm" method="post" class="card-form">
+
+            <div class="form-group" id="group-01">
+                <label for="texto-01">Texto 01</label>
+                <input type="text" id="texto-01" name="texto-01" placeholder="Digite o conteúdo do texto">
+                
+                <input type="file" id="audio-01-file" name="audio-01-file" accept="audio/mp3" class="hidden-file-input">
+                
+                <a href="#" class="btn-link btn-audio-link" data-target="audio-01-file">
+                    <svg class="icon-mic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3.53-2.61 6.44-6 6.93V21h-2v-3.07c-3.39-.49-6-3.4-6-6.93h2c0 2.65 2.15 4.8 4.8 4.8s4.8-2.15 4.8-4.8h2.2z"/>
+                    </svg>
+                    <span id="audio-01-status">Adicionar áudio MP3</span>
+                </a>
+            </div>
+
+            <div class="form-group" id="group-02">
+                <label for="texto-02">Texto 02</label>
+                <input type="text" id="texto-02" name="texto-02" placeholder="Digite o conteúdo do texto">
+                
+                <input type="file" id="audio-02-file" name="audio-02-file" accept="audio/mp3" class="hidden-file-input">
+                
+                <a href="#" class="btn-link btn-audio-link" data-target="audio-02-file">
+                    <svg class="icon-mic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3.53-2.61 6.44-6 6.93V21h-2v-3.07c-3.39-.49-6-3.4-6-6.93h2c0 2.65 2.15 4.8 4.8 4.8s4.8-2.15 4.8-4.8h2.2z"/>
+                    </svg>
+                    <span id="audio-02-status">Adicionar áudio MP3</span>
+                </a>
+            </div>
+
+            <div class="form-group" id="group-03">
+                <label for="texto-03">Texto 03</label>
+                <input type="text" id="texto-03" name="texto-03" placeholder="Digite o conteúdo do texto">
+                
+                <input type="file" id="audio-03-file" name="audio-03-file" accept="audio/mp3" class="hidden-file-input">
+                
+                <a href="#" class="btn-link btn-audio-link" data-target="audio-03-file">
+                    <svg class="icon-mic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3.53-2.61 6.44-6 6.93V21h-2v-3.07c-3.39-.49-6-3.4-6-6.93h2c0 2.65 2.15 4.8 4.8 4.8s4.8-2.15 4.8-4.8h2.2z"/>
+                    </svg>
+                    <span id="audio-03-status">Adicionar áudio MP3</span>
+                </a>
+            </div>
+
+            <p class="card-id">Id cartão <span id="currentCardId">01</span></p>
+
+            <button type="submit" class="btn-primary">Salva cartão</button>
+            
+            <a href="cartoes.html" class="btn-link btn-secondary-link">Cartões</a>
+        </form>
+    </div>
+
+    <style>
+        .hidden-file-input {
+            display: none;
+        }
+    </style>
+
+    <script src="Index_script.js"></script> 
+</body>
+</html>

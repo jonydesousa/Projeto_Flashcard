@@ -1,0 +1,456 @@
+/* Paleta de Cores */
+:root {
+    --color-primary: #008080; /* Azul-Petróleo */
+    --color-secondary: #ccff66; /* Verde Limão Suave - Ação/Destaque */
+    --color-background: #f4f4f9; /* Branco Suave/Gelo */
+    --color-text: #1f2937; /* Preto Suave */
+    --color-text-light: #4b5563; /* Cinza Escuro */
+    --color-input-bg: #ffffff; /* Fundo do Container */
+    --color-text-box: #6b7280; /* Cinza mais escuro para as caixas de texto */
+    --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* Reset Básico e Configuração da Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* Estilização do Container Principal */
+.main-container {
+    background-color: var(--color-input-bg);
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px var(--color-shadow);
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Header de Revisão (Total e Revisão) */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 25px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.8em;
+    line-height: 1;
+}
+
+.counter .label {
+    font-size: 0.5em;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.counter .value {
+    font-size: 1.2em;
+}
+
+/* Botão Voltar */
+.action-bar {
+    margin-bottom: 25px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-primary);
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: #005f5f;
+}
+
+.icon-arrow-left {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    fill: currentColor;
+}
+
+/* --- NOVO: Controles de Revisão --- */
+.review-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+#reviewCountInput {
+    width: 70px;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1em;
+    font-weight: 600;
+    /* Para navegadores mobile: remover setas de input number */
+    -moz-appearance: textfield; 
+}
+#reviewCountInput::-webkit-outer-spin-button,
+#reviewCountInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.btn-primary, .btn-secondary {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 700;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+/* Botão Iniciar Revisão */
+#startReviewBtn {
+    background-color: var(--color-primary); 
+    color: var(--color-input-bg);
+    flex-grow: 1;
+}
+
+#startReviewBtn:hover {
+    background-color: #006666;
+}
+
+/* Botão Sair da Revisão */
+#exitReviewBtn {
+    background-color: #ff9999; /* Cor de alerta suave/saída (vermelho claro) */
+    color: var(--color-text);
+}
+
+#exitReviewBtn:hover {
+    background-color: #ff7777;
+}
+
+/* Esconde elementos quando necessário (Requisito 3) */
+.hidden-control {
+    display: none !important;
+}
+
+/* Estilos de Cartão (Layout Básico) */
+.review-card {
+    border-top: 1px solid #e5e7eb;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    position: relative; 
+}
+
+.review-card:first-child {
+    border-top: none; 
+}
+
+.card-id {
+    color: var(--color-text-light);
+    font-size: 0.85em;
+    font-style: italic;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Blocos de Texto */
+.text-blocks {
+    margin-bottom: 20px;
+}
+
+.text-display {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: var(--color-text-box);
+    color: var(--color-input-bg);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+/* Controles de Áudio */
+.audio-controls {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.audio-btn {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+.audio-btn:hover {
+    color: #006666; 
+}
+
+.audio-btn.playing {
+    color: var(--color-secondary); /* Destaque quando tocando */
+    transform: scale(1.1);
+}
+
+.icon-volume {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+/* Campo de Resposta (Input) */
+.response-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    margin-bottom: 20px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s; /* Adicionado transition para os efeitos */
+}
+
+/* Menu de Ações (Hambúrguer) */
+.card-actions {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    z-index: 10;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    padding: 5px;
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 35px;
+    background-color: var(--color-input-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--color-shadow);
+    min-width: 150px;
+    padding: 5px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.btn-delete-menu {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    color: #dc3545; /* Cor de perigo */
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.btn-delete-menu:hover {
+    background-color: #f8d7da;
+}
+
+/* --- ESTILOS DOS BOTÕES DE REVISÃO (Confirmar, Fácil, Difícil) --- */
+
+/* Botão Confirmar em cima (largura total) */
+.btn-confirm {
+    display: block; 
+    width: 100%; 
+    margin-bottom: 10px; 
+    
+    padding: 10px 20px;
+    background-color: var(--color-primary); 
+    color: var(--color-input-bg); 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s; /* Adicionado transition para os efeitos */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-confirm:hover {
+    background-color: #006666;
+    transform: translateY(-1px);
+}
+
+/* Container para os botões Fácil e Difícil */
+.review-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.review-buttons button {
+    flex-grow: 1;
+    padding: 10px 5px; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85em; 
+    font-weight: 700;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Botão Fácil */
+.btn-easy {
+    background-color: var(--color-secondary); 
+    color: var(--color-text);
+}
+
+.btn-easy:hover {
+    background-color: #bbef44;
+}
+
+/* Botão Difícil */
+.btn-hard {
+    background-color: #ff9999; 
+    color: var(--color-text);
+}
+
+.btn-hard:hover {
+    background-color: #ff7777;
+}
+
+/* --- ESTILOS DE FLIP CARD (Cartão Virar) --- */
+
+/* 1. Container Principal do Flip */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    /* Altura será determinada pelo conteúdo, mas é bom ter uma altura mínima */
+    min-height: 50px; 
+    perspective: 1000px; /* Efeito 3D para a virada */
+    cursor: pointer;
+    margin-bottom: 8px; /* Espaçamento entre os cartões individuais de texto */
+    /* Garante que o container não seja mais largo do que o pai */
+    display: block; 
+}
+
+/* 2. O Conteúdo interno que VIRA */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s; /* Duração da animação */
+    transform-style: preserve-3d; /* Permite a rotação 3D dos filhos */
+    
+    /* Garante que o inner tenha a mesma altura do seu .text-display original */
+    min-height: 50px; 
+}
+
+/* 3. A classe 'flipped' que inicia a virada */
+.flip-card-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+/* 4. Lados Frente e Trás (Back and Front) */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Esconde o lado oposto durante a rotação */
+    backface-visibility: hidden;
+    
+    /* Centraliza o conteúdo (CLIQUE PARA REVELAR / TEXTO) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Estilo de caixa comum */
+    background-color: var(--color-text-box);
+    color: var(--color-input-bg);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+/* Estilo do Lado TRASEIRO (Virado para o usuário por padrão) */
+.flip-card-back {
+    /* O padrão é rotateY(0deg) */
+}
+
+/* Estilo do Lado FRONTAL (Virado para trás por padrão) */
+.flip-card-front {
+    transform: rotateY(180deg); /* Vira o lado da frente para trás por padrão */
+}
+
+/* Reaplicar estilo do bloco de texto original, mas para os novos lados */
+.flip-card-back .text-display,
+.flip-card-front .text-display {
+    width: 100%;
+    padding: 0; 
+    margin: 0; 
+    background-color: transparent;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+/* --- NOVO: Efeitos de Feedback de Acerto/Erro --- */
+
+/* Brilho Verde (Acerto) no Input */
+.response-input.is-correct {
+    border-color: #4CAF50; /* Verde escuro */
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.8); /* Brilho verde */
+}
+
+/* Brilho Vermelho (Erro) no Input */
+.response-input.is-error {
+    border-color: #F44336; /* Vermelho escuro */
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.8); /* Brilho vermelho */
+}
+
+/* Brilho Verde (Acerto) no Botão Confirmar */
+.btn-confirm.is-correct {
+    background-color: #4CAF50; 
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.6); 
+}
+
+/* Brilho Vermelho (Erro) no Botão Confirmar */
+.btn-confirm.is-error {
+    background-color: #F44336;
+    box-shadow: 0 0 12px rgba(244, 67, 54, 0.6);
+}

@@ -1,0 +1,112 @@
+/* Paleta de Cores */
+:root {
+    --color-primary: #008080; /* Azul-Petróleo */
+    --color-secondary: #ccff66; /* Verde Limão Suave - Ação/Destaque */
+    --color-background: #f4f4f9; /* Branco Suave/Gelo */
+    --color-text: #1f2937; /* Preto Suave */
+    --color-text-light: #4b5563; /* Cinza Escuro */
+    --color-input-bg: #ffffff; /* Fundo do Container */
+    --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* Reset Básico e Configuração da Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinha o conteúdo ao topo (como na imagem) */
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+/* Estilização do Container Principal */
+.main-container {
+    background-color: var(--color-input-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px var(--color-shadow);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--color-text);
+    margin-bottom: 40px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+/* Área dos Botões de Filtro (Novo, Fácil, Difícil) */
+.filter-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px; /* Espaço entre os botões */
+    margin-bottom: 60px; /* Espaço abaixo dos filtros */
+}
+
+/* Estilo Comum para Links (botões) */
+.btn-link {
+    text-decoration: none;
+    color: var(--color-input-bg); /* Texto Branco */
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Estilo para Botões de Filtro */
+.filter-btn {
+    flex-grow: 1; /* Fazem os botões ocuparem espaço igual */
+    padding: 15px 10px;
+    background-color: var(--color-primary); /* Azul-Petróleo */
+    font-size: 1em;
+}
+
+.filter-btn:hover {
+    background-color: #006666; /* Tom mais escuro */
+}
+
+/* Área de Conteúdo (para simular o espaço vazio) */
+.content-area {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+/* Área do Botão Principal Inferior */
+.main-action {
+    display: flex;
+    justify-content: center;
+}
+
+/* Link Criar Cartões (Botão Principal - Fundo Verde Limão) */
+.btn-create-card {
+    width: 60%; /* Define a largura para centralizar e dar destaque */
+    padding: 18px 25px;
+    background-color: var(--color-secondary); /* Cor de Destaque */
+    color: var(--color-text); /* Texto Escuro */
+    font-size: 1.1em;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(204, 255, 102, 0.4);
+}
+
+.btn-create-card:hover {
+    background-color: #bbef44;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(204, 255, 102, 0.5);
+}

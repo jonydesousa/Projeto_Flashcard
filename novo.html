@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão de Cartões</title>
+    <link rel="stylesheet" href="styles_revisao.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="novo_styles.css">
+</head>
+<body>
+    <div class="main-container">
+
+        <header class="review-header">
+            <div class="counter new-count"> 
+                <span class="label">Total</span>
+                <span class="value" id="totalCardsCount">0</span>
+            </div>
+            <div class="counter review-count">
+                <span class="label">Revisão</span>
+                <span class="value" id="reviewCountDisplay">0</span>
+            </div>
+        </header>
+
+        <div class="action-bar">
+            <a href="Index.html" class="btn-back"> 
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-arrow-left">
+                    <path d="M10.828 12l4.95-4.95a1 1 0 00-1.414-1.414l-5.657 5.657a1 1 0 000 1.414l5.657 5.657a1 1 0 001.414-1.414L10.828 12z"/>
+                </svg>
+                Voltar para Criar Cartão
+            </a>
+        </div>
+        
+        <div class="review-controls">
+            <input type="number" id="reviewCountInput" placeholder="0 - 100" min="0" max="100" value="0">
+            <button id="startReviewBtn" class="btn-primary">Iniciar Revisão</button>
+            <button id="exitReviewBtn" class="btn-secondary hidden-control">Sair da Revisão</button>
+        </div>
+
+        <div class="card-list" id="cardList">
+            <p style="text-align: center; color: var(--color-text-light);">Carregando todos os cartões...</p>
+        </div> 
+        
+    </div>
+
+    <script src="novo_script.js"></script> 
+</body>
+</html>
